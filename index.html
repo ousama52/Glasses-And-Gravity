@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Glasses &amp; Gravity</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>👓</text></svg>" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #101018;
+      overflow: hidden;
+      overscroll-behavior: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    #game {
+      width: 100%;
+      height: 100%;
+    }
+    #game canvas {
+      display: block;
+      image-rendering: pixelated;
+    }
+    /* ---- touch controls overlay ---- */
+    #touch-controls {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      display: none; /* shown by TouchControls.js on touch devices */
+      z-index: 10;
+    }
+    .tc-btn {
+      position: absolute;
+      pointer-events: auto;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      color: rgba(255, 255, 255, 0.85);
+      font: 700 24px system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tc-btn.pressed {
+      background: rgba(255, 255, 255, 0.32);
+    }
+    #tc-left  { left: 20px;  bottom: 28px; }
+    #tc-right { left: 104px; bottom: 28px; }
+    #tc-jump  { right: 20px; bottom: 28px; width: 80px; height: 80px; font-size: 30px; }
+    #tc-focus { right: 38px; bottom: 128px; font-size: 26px; }
+    /* ---- rotate-your-device overlay ---- */
+    #rotate-overlay {
+      position: fixed;
+      inset: 0;
+      background: #101018;
+      color: #eee;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 20;
+      text-align: center;
+      font: 18px system-ui, sans-serif;
+    }
+    #rotate-overlay .phone {
+      font-size: 48px;
+      animation: rotatephone 1.6s ease-in-out infinite;
+    }
+    @keyframes rotatephone {
+      0%, 30% { transform: rotate(0deg); }
+      70%, 100% { transform: rotate(90deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="touch-controls">
+    <div class="tc-btn" id="tc-left">◀</div>
+    <div class="tc-btn" id="tc-right">▶</div>
+    <div class="tc-btn" id="tc-jump">▲</div>
+    <div class="tc-btn" id="tc-focus">👓</div>
+  </div>
+  <div id="rotate-overlay">
+    <div class="phone">📱</div>
+    <div>Please rotate your device<br />to landscape to play</div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
